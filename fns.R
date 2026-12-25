@@ -21,6 +21,7 @@ get_clips <- function(repo = ".", species = NULL, n_clips = 1, organization = "C
   if (nrow(tags) == 0) stop("No matching tags found.")
 
   tags |>
+    arrange(left_freq_filter_tag_peak_level_dbfs) |>
     slice_head(n = n_clips) |>
     wt_download_media(output = tmp, type = "tag_clip_audio")
 
